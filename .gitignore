@@ -1,0 +1,5 @@
+backend/target/
+.idea/
+.vscode/.history/
+*.log
+node_modules/

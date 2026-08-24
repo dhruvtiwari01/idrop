@@ -1,0 +1,160 @@
+@baseUrl = http://localhost:8080
+@token = paste_access_token_here
+@refreshToken = paste_refresh_token_here
+
+### Public status, works in local demo backend too
+GET {{baseUrl}}/api/public/status
+
+### Actuator health, production Spring Boot backend
+GET {{baseUrl}}/actuator/health
+
+### Register customer
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Student User",
+  "email": "user@test.com",
+  "password": "password",
+  "phone": "9876543210",
+  "role": "CUSTOMER"
+}
+
+### Register rider
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Rider One",
+  "email": "rider@test.com",
+  "password": "password",
+  "phone": "8888888888",
+  "role": "RIDER"
+}
+
+### Login admin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@idrop.local",
+  "password": "password"
+}
+
+### Refresh JWT
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Create order
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "pickupAddress": "MG Road Restaurant",
+  "pickupLat": 12.975,
+  "pickupLng": 77.606,
+  "dropAddress": "Indiranagar Customer",
+  "dropLat": 12.9784,
+  "dropLng": 77.6408,
+  "amount": 349,
+  "itemCount": 2
+}
+
+### My orders
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+
+### Admin all orders
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{token}}
+
+### Update order status
+PUT {{baseUrl}}/api/orders/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "DELIVERED",
+  "note": "Delivered from REST Client"
+}
+
+### Assignment preview
+GET {{baseUrl}}/api/assignment/preview?pickupLat=12.975&pickupLng=77.606
+Authorization: Bearer {{token}}
+
+### Enterprise analytics
+GET {{baseUrl}}/api/admin/analytics
+Authorization: Bearer {{token}}
+
+### AI ETA prediction
+POST {{baseUrl}}/api/ai/eta
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "distanceKm": 6.4,
+  "riderWorkload": 2,
+  "trafficFactor": 1.35,
+  "weatherFactor": 1.15,
+  "historicalAverageMinutes": 34
+}
+
+### AI support chatbot
+POST {{baseUrl}}/api/ai/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Where is my order and why is it late?",
+  "orderNumber": "ORD-123",
+  "role": "CUSTOMER"
+}
+
+### Incident and delay alerts
+GET {{baseUrl}}/api/admin/incidents
+Authorization: Bearer {{token}}
+
+### Digital twin simulation
+POST {{baseUrl}}/api/admin/simulation
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fakeOrderCount": 120,
+  "riderShortagePercent": 35,
+  "trafficSpikeFactor": 1.7,
+  "heavyRain": true
+}
+
+### Rider gamification profile
+GET {{baseUrl}}/api/riders/gamification/1
+Authorization: Bearer {{token}}
+
+### Live tracking location update
+POST {{baseUrl}}/api/tracking/riders/1/location
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "latitude": 12.9761,
+  "longitude": 77.6124,
+  "status": "IN_TRANSIT"
+}
+
+### Rider document upload
+POST {{baseUrl}}/api/riders/uploads
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Boundary
+
+--Boundary
+Content-Disposition: form-data; name="file"; filename="license.pdf"
+Content-Type: application/pdf
+
+< ./sample-license.pdf
+--Boundary--

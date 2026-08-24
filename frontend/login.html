@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iDrop | Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="login">
+    <canvas id="routeCanvas" aria-hidden="true"></canvas>
+    <img
+      class="corner-art corner-art-top"
+      src="assets/phool-patti.svg"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <nav class="nav">
+      <a class="logo" href="index.html">iDrop</a>
+      <div class="links">
+        <a href="index.html">Dashboard</a>
+        <a class="active" href="login.html">Login</a>
+        <a href="create-order.html">Create Order</a>
+        <a href="track.html">Track</a>
+        <a href="orders.html">Orders</a>
+      </div>
+      <div class="session">
+        <span id="sessionLabel" class="identity">Not logged in</span>
+        <button id="logoutBtn" class="danger">Logout</button>
+      </div>
+    </nav>
+
+    <main class="shell page-narrow">
+      <section class="page-intro">
+        <div>
+          <p class="eyebrow">Access Gate</p>
+          <h1 class="page-title">Secure operator entry.</h1>
+          <p class="subline">
+            A clean access layer for admins, users, and delivery agents before
+            they enter the control system.
+          </p>
+          <p class="vibe-line">Enter smooth. Look expensive. Move smarter.</p>
+        </div>
+        <aside class="cinema-card access-deck">
+          <span>01</span>
+          <strong>Identify</strong>
+          <strong>Authorize</strong>
+          <strong>Enter system</strong>
+        </aside>
+      </section>
+
+      <section class="panel access-panel">
+        <form id="loginForm" class="stack">
+          <div>
+            <p class="eyebrow">Access</p>
+            <h1 class="page-title">Operator Login</h1>
+            <p class="form-note">Your dashboard missed you. Lowkey.</p>
+          </div>
+          <input name="email" type="email" value="admin@idrop.local" required />
+          <input name="password" type="password" value="password" required />
+          <button>Authorize</button>
+          <p class="muted">
+            Seed accounts: admin@idrop.local / agent@idrop.local, password:
+            password
+          </p>
+        </form>
+
+        <form id="registerForm" class="stack">
+          <div>
+            <p class="eyebrow">Identity</p>
+            <h2>Create Account</h2>
+            <p class="form-note">New here? Cute. Let's get you cleared.</p>
+          </div>
+          <input name="name" placeholder="Full name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="phone" placeholder="Phone" required />
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            required
+          />
+          <select name="role">
+            <option>CUSTOMER</option>
+            <option>RIDER</option>
+            <option>ADMIN</option>
+          </select>
+          <button>Create</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <pre id="liveBox">Login or register to start using the platform.</pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

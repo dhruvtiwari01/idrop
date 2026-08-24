@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "vscjava.vscode-java-pack",
+    "vscjava.vscode-lombok",
+    "vmware.vscode-spring-boot",
+    "vscjava.vscode-spring-boot-dashboard",
+    "esbenp.prettier-vscode",
+    "redhat.vscode-yaml",
+    "ritwickdey.liveserver",
+    "ms-vscode.vscode-json",
+    "humao.rest-client",
+    "rangav.vscode-thunder-client"
+  ]
+}

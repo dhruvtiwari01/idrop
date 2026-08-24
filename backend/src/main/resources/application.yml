@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: idrop-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:idropdb}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:idrop}
+    password: ${DB_PASSWORD:idrop123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: idrop-platform
+      auto-offset-reset: earliest
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  cache:
+    type: redis
+server:
+  port: 8080
+jwt:
+  secret: ${JWT_SECRET:idropLocalDevelopmentSecretKeyMustBeAtLeastThirtyTwoBytes}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+app:
+  cors-origins: ${CORS_ORIGINS:*}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  kafka-enabled: ${KAFKA_ENABLED:false}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

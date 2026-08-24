@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iDrop | Orders</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="orders">
+  <canvas id="routeCanvas" aria-hidden="true"></canvas>
+  <img class="corner-art corner-art-bottom" src="assets/city-signal.svg" alt="" aria-hidden="true" />
+
+  <nav class="nav">
+    <a class="logo" href="index.html">iDrop</a>
+    <div class="links">
+      <a href="index.html">Dashboard</a>
+      <a href="login.html">Login</a>
+      <a href="create-order.html">Create Order</a>
+      <a href="track.html">Track</a>
+      <a class="active" href="orders.html">Orders</a>
+    </div>
+    <div class="session">
+      <span id="sessionLabel" class="identity">Not logged in</span>
+      <button id="logoutBtn" class="danger">Logout</button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="page-intro orders-intro">
+      <div>
+        <p class="eyebrow">Operations Board</p>
+        <h1 class="page-title">Control every order state.</h1>
+        <p class="subline">Review active orders, open the live map, and move delivery status across the full workflow.</p>
+        <p class="vibe-line">Organized chaos, but make it boardroom hot.</p>
+      </div>
+      <aside class="cinema-card orders-deck">
+        <span>04</span>
+        <strong>Assign</strong>
+        <strong>Move</strong>
+        <strong>Deliver</strong>
+      </aside>
+    </section>
+
+    <section class="panel operations-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Operations</p>
+          <h1 class="page-title">Order Control Board</h1>
+        </div>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div id="orders" class="orders wide-orders"></div>
+    </section>
+
+    <section class="panel">
+      <pre id="liveBox">Use status buttons to simulate delivery workflow.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

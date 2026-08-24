@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Local Backend - No Maven",
+      "request": "launch",
+      "mainClass": "LocalBackend",
+      "cwd": "${workspaceFolder}/local-run"
+    },
+    {
+      "type": "java",
+      "name": "Run iDrop Backend",
+      "request": "launch",
+      "mainClass": "com.idrop.IDropApplication",
+      "projectName": "idrop-backend",
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_NAME": "idropdb",
+        "DB_USER": "idrop",
+        "DB_PASSWORD": "idrop123",
+        "REDIS_HOST": "localhost",
+        "REDIS_PORT": "6379"
+      }
+    },
+    {
+      "type": "msedge",
+      "name": "Open Frontend Preview",
+      "request": "launch",
+      "file": "${workspaceFolder}/frontend/index.html"
+    }
+  ]
+}
