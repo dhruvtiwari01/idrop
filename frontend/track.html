@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iDrop | Track</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="track">
+  <canvas id="routeCanvas" aria-hidden="true"></canvas>
+  <img class="corner-art corner-art-top" src="assets/city-signal.svg" alt="" aria-hidden="true" />
+
+  <nav class="nav">
+    <a class="logo" href="index.html">iDrop</a>
+    <div class="links">
+      <a href="index.html">Dashboard</a>
+      <a href="login.html">Login</a>
+      <a href="create-order.html">Create Order</a>
+      <a class="active" href="track.html">Track</a>
+      <a href="orders.html">Orders</a>
+    </div>
+    <div class="session">
+      <span id="sessionLabel" class="identity">Not logged in</span>
+      <button id="logoutBtn" class="danger">Logout</button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="page-intro track-intro">
+      <div>
+        <p class="eyebrow">Live Movement</p>
+        <h1 class="page-title">Watch the order move.</h1>
+        <p class="subline">A map-first tracking deck with pickup, drop, route path, and delivery agent movement.</p>
+        <p class="vibe-line">The little agent dot is doing its cardio. Respect.</p>
+      </div>
+      <aside class="cinema-card map-deck">
+        <span>03</span>
+        <strong>Pickup</strong>
+        <strong>Agent en route</strong>
+        <strong>Drop complete</strong>
+      </aside>
+    </section>
+
+    <section class="panel tracker-panel full-map">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Realtime</p>
+          <h1 class="page-title">Live Order Tracking</h1>
+          <p class="form-note">Map view looking crisp. Very "where is my food?" but classy.</p>
+        </div>
+        <button id="refreshBtn" type="button">Refresh Orders</button>
+      </div>
+      <div class="track-row">
+        <input id="trackOrderNumber" placeholder="ORD-..." />
+        <button id="trackBtn" type="button">Track</button>
+      </div>
+      <div id="liveMap" class="live-map large-map">
+        <div id="googleMap"></div>
+        <div id="leafletMap"></div>
+        <div class="map-grid"></div>
+        <div class="map-route"></div>
+        <div class="map-pin pickup">P</div>
+        <div class="map-pin drop">D</div>
+        <div class="map-agent">A</div>
+        <div class="map-card">
+          <strong id="mapOrder">No order selected</strong>
+          <span id="mapMeta">Create or track an order to see movement.</span>
+        </div>
+      </div>
+      <pre id="liveBox">Select an order from Orders page or enter an order number here.</pre>
+    </section>
+
+    <section class="panel operations-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Available</p>
+          <h2>Orders To Track</h2>
+        </div>
+      </div>
+      <div id="orders" class="orders"></div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

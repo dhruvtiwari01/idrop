@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iDrop | Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <canvas id="routeCanvas" aria-hidden="true"></canvas>
+  <img class="corner-art corner-art-top" src="assets/phool-patti.svg" alt="" aria-hidden="true" />
+  <img class="corner-art corner-art-bottom" src="assets/city-signal.svg" alt="" aria-hidden="true" />
+
+  <nav class="nav">
+    <a class="logo" href="index.html">iDrop</a>
+    <div class="links">
+      <a class="active" href="index.html">Dashboard</a>
+      <a href="login.html">Login</a>
+      <a href="create-order.html">Create Order</a>
+      <a href="track.html">Track</a>
+      <a href="orders.html">Orders</a>
+    </div>
+    <div class="session">
+      <span id="sessionLabel" class="identity">Not logged in</span>
+      <button id="logoutBtn" class="danger">Logout</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Delivery Operations</p>
+      <h1>Command center for city-scale movement.</h1>
+      <p class="subline">A high-pressure dispatch cockpit for orders, agents, routes, predictions, and live delivery movement.</p>
+      <p class="vibe-line">City ops, but make it main-character energy.</p>
+      <div class="hero-actions">
+        <a class="button-link" href="create-order.html">Create Order</a>
+        <a class="button-link ghost" href="track.html">Track Delivery</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="radar-frame">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="mission-card floating-card">
+        <small>Tonight's Grid</small>
+        <strong>High velocity dispatch</strong>
+        <p>Clean routes, sharp agents, zero drama. Your logistics just got a glow-up.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="metrics">
+      <article><p>Total Orders</p><span id="totalOrders">0</span></article>
+      <article><p>Active Orders</p><span id="activeOrders">0</span></article>
+      <article><p>Delivered</p><span id="deliveredOrders">0</span></article>
+      <article><p>Agents</p><span id="agentCount">0</span></article>
+    </section>
+
+    <section class="page-grid">
+      <article class="panel feature-card">
+        <p class="eyebrow">Routing</p>
+        <h2>Shortest Path Control</h2>
+        <p class="muted">Each order gets the fast-lane treatment. Very VIP, honestly.</p>
+      </article>
+      <article class="panel feature-card">
+        <p class="eyebrow">Dispatch</p>
+        <h2>Agent Assignment</h2>
+        <p class="muted">Agents are matched smartly, because burnout is not the aesthetic.</p>
+      </article>
+      <article class="panel feature-card">
+        <p class="eyebrow">Prediction</p>
+        <h2>ETA Intelligence</h2>
+        <p class="muted">ETAs stay realistic. Cute, calm, and dangerously useful.</p>
+      </article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel chart-card">
+        <div>
+          <p class="eyebrow">Order Pulse</p>
+          <h2>Delivery Trend</h2>
+        </div>
+        <canvas id="ordersChart"></canvas>
+      </article>
+      <article class="panel chart-card">
+        <div>
+          <p class="eyebrow">Efficiency</p>
+          <h2>Completion Mix</h2>
+        </div>
+        <canvas id="efficiencyChart"></canvas>
+      </article>
+    </section>
+
+    <section class="panel operations-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Control Board</p>
+          <h2>Recent Orders</h2>
+        </div>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div id="orders" class="orders"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
