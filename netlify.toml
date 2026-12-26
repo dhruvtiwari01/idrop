@@ -1,0 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is plain HTML, CSS and JavaScript, so there is no build command to run
+# and no Node version to pin. Netlify publishes the frontend folder as it is.
+# The Spring Boot app in backend/ is not part of this deploy.
+[build]
+  publish = "frontend"
